@@ -50,6 +50,46 @@ public class IntroductionToBinaryTree {
         return root;
     }
 
+    
+// Level Order Traversal (BFS)
+// Visits nodes level by level, from left to right.
+// Uses a Queue data structure (FIFO).
+
+public static void levelOrder(TreeNode root) {
+
+    // Base case: If the tree is empty, return
+    if (root == null) {
+        return;
+    }
+
+    // Create a Queue to store nodes
+    Queue<TreeNode> queue = new LinkedList<>();
+
+    // Insert the root node into the queue
+    queue.add(root);
+
+    // Process nodes until the queue becomes empty
+    while (!queue.isEmpty()) {
+
+        // Remove the front node from the queue
+        TreeNode current = queue.poll();
+
+        // Visit the current node
+        System.out.print(current.data + " ");
+
+        // Add the left child to the queue if it exists
+        if (current.left != null) {
+            queue.add(current.left);
+        }
+
+        // Add the right child to the queue if it exists
+        if (current.right != null) {
+            queue.add(current.right);
+        }
+    }
+}
+
+
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
@@ -58,5 +98,7 @@ public class IntroductionToBinaryTree {
         TreeNode root = createTree(sc);
 
         sc.close();
+
+        levelOrder(root);
     }
 }
