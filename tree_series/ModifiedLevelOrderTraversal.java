@@ -50,32 +50,51 @@ public class ModifiedLevelOrderTraversal {
     // Uses a Queue data structure (FIFO).
     public static void levelOrder(TreeNode root) {
 
+        // Base case: If tree is empty, return
         if (root == null) {
             return;
         }
 
+        // Create a Queue
         Queue<TreeNode> queue = new LinkedList<>();
 
+        // Insert root node
         queue.add(root);
 
+        // Process nodes until queue becomes empty
         while (!queue.isEmpty()) {
 
-            TreeNode current = queue.poll();
+            // Store the number of nodes present at the current level
+            int size = queue.size();
 
-            System.out.print(current.data + " ");
+            // Process all nodes of the current level
+            for (int i = 0; i < size; i++) {
 
-            if (current.left != null) {
-                queue.add(current.left);
+                // Remove the front node
+                TreeNode current = queue.poll();
+
+                // Visit the current node
+                System.out.print(current.data + " ");
+
+                // Add left child if it exists
+                if (current.left != null) {
+                    queue.add(current.left);
+                }
+
+                // Add right child if it exists
+                if (current.right != null) {
+                    queue.add(current.right);
+                }
             }
 
-            if (current.right != null) {
-                queue.add(current.right);
-            }
+            // Current level has been completely traversed
+            // Move to a new line
+            System.out.println();
         }
     }
 
     // Modified Level Order Traversal
-    // Prints each level on a separate line.
+    // Uses null as a level separator.
     public static void modifiedLevelOrderTraversal(TreeNode root) {
 
         // Base case: If tree is empty, return
@@ -133,8 +152,10 @@ public class ModifiedLevelOrderTraversal {
         // Start constructing the Binary Tree
         TreeNode root = createTree(sc);
 
-        System.out.println("\nModified Level Order Traversal:");
+        System.out.println("\nLevel Order Traversal:");
+        levelOrder(root);
 
+        System.out.println("\nModified Level Order Traversal:");
         modifiedLevelOrderTraversal(root);
 
         sc.close();
