@@ -294,6 +294,10 @@ public class TreeBalancedOrNot {
         if (root == null) {
             return new Pair(0, true);
         }
+        
+        if(root.left==null && root.right==null){
+            return new Pair(1,true);
+        }
 
         // L: Left subtree
         Pair left = checkBalanced(root.left);
