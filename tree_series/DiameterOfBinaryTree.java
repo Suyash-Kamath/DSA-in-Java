@@ -100,3 +100,6 @@ public class DiameterOfBinaryTree {
         sc.close();
     }
 }
+
+
+// T.C is O(n^2)
