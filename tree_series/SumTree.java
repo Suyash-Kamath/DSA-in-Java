@@ -12,6 +12,9 @@ in its left and right subtree, an empty tree and a leaf node are also considered
 // LST valid hai ki nahi, RST valid hai ki nahi and then Current node ki value -> Sum tree ko follow karte hai ki nahi 
 //
 
+
+// sum ko upar bhejte wakt , * 2 bhi kar sakte instead of doing subtree ka root node  + lst + rst 
+
 import java.util.*;
 
 public class SumTree {
