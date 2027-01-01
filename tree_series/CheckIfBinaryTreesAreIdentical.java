@@ -59,6 +59,10 @@ public class CheckIfBinaryTreesAreIdentical {
         if (root1.data != root2.data) {
             return false;
         }
+        boolean currentNodeCheck = false;
+        if(root1.data==root2.data){
+            currentNodeCheck = true ;
+        }
 
         // L: Check left subtrees
         boolean left = isIdentical(root1.left, root2.left);
@@ -67,7 +71,7 @@ public class CheckIfBinaryTreesAreIdentical {
         boolean right = isIdentical(root1.right, root2.right);
 
         // Combine all three conditions
-        return left && right;
+        return left && right && currentNodeCheck;
     }
 
     public static void main(String[] args) {
