@@ -339,3 +339,5 @@ public class TreeBalancedOrNot {
         sc.close();
     }
 }
+
+// This is solved in O(N) Time Complexity
